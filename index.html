@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini App | VPN</title>
+
+<!-- فونت -->
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Vazirmatn', sans-serif;
+}
+body{
+    margin:0;
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+}
+
+.glass{
+    width:95%;
+    max-width:420px;
+    padding:24px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.25);
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:20px;
+}
+.header h2{
+    margin:0;
+    font-weight:700;
+}
+.header p{
+    font-size:14px;
+    opacity:0.8;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    border-radius:14px;
+    padding:16px;
+    margin-bottom:14px;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    margin:6px 0;
+    font-size:14px;
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.btn.secondary{
+    background:rgba(255,255,255,0.2);
+}
+
+.footer{
+    text-align:center;
+    font-size:12px;
+    opacity:0.6;
+    margin-top:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glass">
+    <div class="header">
+        <h2>👤 پروفایل کاربر</h2>
+        <p>مدیریت سرویس VPN</p>
+    </div>
+
+    <div class="card">
+        <div class="row">
+            <span>🆔 شناسه:</span>
+            <span id="uid">---</span>
+        </div>
+        <div class="row">
+            <span>👛 اعتبار:</span>
+            <span id="balance">0 $</span>
+        </div>
+        <div class="row">
+            <span>🎁 دعوت‌ها:</span>
+            <span id="invites">0</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="row">
+            <span>📦 سرویس فعال:</span>
+            <span>ندارد</span>
+        </div>
+        <div class="row">
+            <span>🧪 تست سرور:</span>
+            <span>فعال / مصرف شده</span>
+        </div>
+    </div>
+
+    <button class="btn" onclick="openBot()">🔄 بازگشت به ربات</button>
+    <button class="btn secondary" onclick="closeApp()">❌ بستن مینی‌اپ</button>
+
+    <div class="footer">
+        Powered by Telegram Mini App
+    </div>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.expand();
+
+// اطلاعات کاربر از تلگرام
+document.getElementById("uid").innerText = tg.initDataUnsafe?.user?.id || "---";
+
+// دمو (بعداً از API ربات میاد)
+document.getElementById("balance").innerText = "2.5 $";
+document.getElementById("invites").innerText = "7";
+
+function closeApp(){
+    tg.close();
+}
+
+function openBot(){
+    tg.openTelegramLink("https://t.me/YOURBOT");
+}
+</script>
+
+</body>
+</html>
